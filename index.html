@@ -81,7 +81,7 @@ let P=null,open={},end=null,dl=null,url=null;
 let tm=0;const say=s=>{$('msg').textContent=s;clearTimeout(tm);tm=setTimeout(()=>$('msg').textContent='',6000)},store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){say('Não foi possível salvar neste navegador. Exporte o relatório.')}},save=()=>{stamp();store();clearTimeout(wait);if(token)wait=setTimeout(sync,2000)};
 
 // COLE AQUI a chave (ID do cliente OAuth) do Google Cloud:
-const GOOGLE_CLIENT_ID='';
+const GOOGLE_CLIENT_ID='903125119016-clh7ba8r7o9h06e2hpsupg1ic5no88tb.apps.googleusercontent.com';
 
 let token=null,wait=0,queue=Promise.resolve();
 const hp=p=>JSON.stringify([p.name,p.lances,p.yt,p.video,p.info]),hs=()=>JSON.stringify([S.tags,S.cfg]);
