@@ -98,7 +98,7 @@ await drive('upload/drive/v3/files/'+id+'?uploadType=media',{method:'PATCH',head
 function refresh(){document.documentElement.dataset.theme=S.cfg.theme;for(const k of ['pre','pos','theme'])$(k).value=S.cfg[k];
 if(P){if(!S.projects.includes(P))return home();tags();list()}else if(!$('t0').hidden)home();else if(!$('t2').hidden)cfgTags()}
 function login(){if(!GOOGLE_CLIENT_ID)return say('O login com Google ainda não foi configurado.');if(!window.google)return say('O Google ainda está carregando. Tente de novo.');
-google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:'https://www.googleapis.com/auth/drive.appdata',callback:x=>{if(!x.access_token)return say('Login não concluído.');token=x.access_token;if(!$('gate').hidden)leave();say('Conectado. Sincronizando…');sync()}}).requestAccessToken()}
+google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:'https://www.googleapis.com/auth/drive.appdata',callback:x=>{if(!x.access_token)return say('Login não concluído.');token=x.access_token;if(!$('gate').hidden)leave();say('Conectado. Sincronizando…');sync()}}).requestAccessToken({prompt:'select_account'})}
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
 function del(fn,text='Excluir'){let armed=false;const b=el('button',{textContent:text,onclick:()=>{if(armed)return fn();armed=true;b.textContent='Confirmar';setTimeout(()=>{armed=false;b.textContent=text},3000)}});return b}
