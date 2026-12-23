@@ -1,0 +1,18 @@
+/* Botões no estilo Relevo */
+:root{--bt:#363c45;--bts:#0b0d10;--btt:#fff}
+:root[data-theme=light]{--bt:#e4e7eb;--bts:#9aa3ad;--btt:#181b1f}
+
+button,.file{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:0;border-radius:6px;background:var(--bt);color:var(--btt);box-shadow:0 4px 0 var(--bts);margin-bottom:4px;transition:transform .08s,box-shadow .08s}
+button:active,.file:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bts)}
+
+.pri,.file,button[aria-pressed=true]{background:#2563c9;color:#fff;box-shadow:0 4px 0 #143a7a}
+.pri:active,.file:active,button[aria-pressed=true]:active{box-shadow:0 1px 0 #143a7a}
+
+#yopen{background:#c4001a;color:#fff;box-shadow:0 4px 0 #70000f}
+#yopen:active{box-shadow:0 1px 0 #70000f}
+#yopen::before{content:"▶";font-size:11px}
+
+/* mantém a cor de cada marcação */
+#tags .tag button:first-child{display:block;border-bottom-width:6px!important}
+
+@media(prefers-reduced-motion:reduce){button,.file{transition:none}}
